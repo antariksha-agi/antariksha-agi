@@ -1,5 +1,5 @@
 """Draws every picture in this profile. Run: python make_art.py
-Needs: pip install fonttools brotli, and the font files in ./fonts
+Needs: pip install fonttools brotli, and the two .woff2 font files beside this script
 Text becomes vector outlines, because GitHub blocks web fonts inside README images."""
 import math, random
 from pathlib import Path
@@ -8,7 +8,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 HERE = Path(__file__).parent
-OUT = HERE / "assets"; OUT.mkdir(exist_ok=True)
+OUT = HERE
 
 # ---------- design tokens: change these and every picture follows ----------
 INK, LINE = "#07090F", "#232A3A"
@@ -18,7 +18,7 @@ W = 1000
 
 class Face:
     def __init__(self, file):
-        self.f = TTFont(HERE / "fonts" / file)
+        self.f = TTFont(HERE / file)
         self.g, self.cmap = self.f.getGlyphSet(), self.f.getBestCmap()
         self.upm = self.f["head"].unitsPerEm
     def width(self, s, size):
