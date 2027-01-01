@@ -10,6 +10,12 @@ I got into AI watching Ultron come to life on screen. The part that stayed with 
 
 So I build the checking too. **I'm looking for my first AI engineering internship.**
 
+## How I make an agent prove it
+
+<img width="100%" src="verifier.svg" alt="Illustrative example: the source says 90 days. A draft saying 90 is proved, a draft saying 60 is quarantined." />
+
+The model writes the draft. Plain code decides whether to trust it. This is the idea inside Dishari, shown on a made-up sentence.
+
 ## What I've built
 
 <a href="https://github.com/antariksha-agi/dishari-engine"><img width="100%" src="dishari.svg" alt="Dishari: 994 synthetic loans, 19 of 19 planted breaches caught" /></a>
@@ -24,6 +30,19 @@ So I build the checking too. **I'm looking for my first AI engineering internshi
 
 `LangGraph` `FastAPI` `ChromaDB` `Groq`
 
+### How I improved its State Analyst
+
+<img width="100%" src="benchmark.svg" alt="State Analyst benchmark: 5 of 7 checks with the first prompt, 7 of 7 after adding heart failure weight rules" />
+
+The State Analyst is the first agent. It decides whether a patient is improving, stable or declining, so if it's wrong, the agents after it start from a wrong summary.
+
+1. **Set the answers first.** I used three made-up patients and wrote [seven checks](https://github.com/antariksha-agi/PostCare-ai/blob/499bde81fc2ce04423195bd0065b5175ca5ebadb/test_agent1.py): the right status, plus the facts the summary must mention.
+2. **Test it alone.** The first prompt passed 5 of 7.
+3. **Fix the cause.** It asked for a trend but never said what matters in heart failure. I added the weight rules, and [it passed 7 of 7](https://github.com/antariksha-agi/PostCare-ai/commit/499bde81fc2ce04423195bd0065b5175ca5ebadb).
+4. **Make the test harder.** I added a patient who gains 0.5 kg a day and never crosses either limit. I also made the agent end with a status line, because searching for "declining" also matches "not declining".
+
+It's still a small benchmark. Next: more patients the prompt has never seen, and repeated runs.
+
 <a href="https://github.com/antariksha-agi/MSME-Notice-Drafter-Agent"><img width="100%" src="din45.svg" alt="Din 45: after day 45, interest at 3x the bank rate" /></a>
 
 **[Din 45](https://github.com/antariksha-agi/MSME-Notice-Drafter-Agent)** helps small Indian suppliers who get paid late. It checks whether the MSMED Act covers them, works out the interest owed, and drafts the notice for a person to review.
@@ -36,16 +55,12 @@ An open-source coding agent whose patches come with evidence that they work. I'm
 
 ## Milestones
 
-- **National finalist, GIFT FutureLab Grand Challenge 2026–27.** Selected from 200+ teams; presented Dishari at GIFT City.
-- **Top 8% in India, Google AI Startup Buildathon 2026.** Led Team ANTRION.
+<img width="100%" src="milestones.svg" alt="National finalist, GIFT FutureLab Grand Challenge 2026-27, selected from 200+ teams. Top 8% in India, Google AI Startup Buildathon 2026." />
+
+I led Team ANTRION in both, and presented Dishari at the GIFT City finale.
 
 ## Toolbox
 
-| | |
-|---|---|
-| **Agents** | LangGraph, LangChain, MCP, RAG, ChromaDB |
-| **Evaluation** | LangSmith, Ragas |
-| **Backend** | Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, SQLite |
-| **Shipping** | Docker, Git, Render, Railway |
+<img width="100%" src="toolbox.svg" alt="Agents: LangGraph, LangChain, MCP, RAG, ChromaDB. Evaluation: LangSmith, Ragas. Backend: Python, FastAPI, Pydantic, PostgreSQL, SQLAlchemy. Shipping: Docker, Git, Render, Railway." />
 
 <sub>Every picture here is drawn by <a href="make_art.py">make_art.py</a>.</sub>
